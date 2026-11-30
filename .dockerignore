@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+*.md
+.git/
+Dockerfile
+render.yaml
