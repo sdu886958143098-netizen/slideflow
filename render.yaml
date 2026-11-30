@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: slideflow
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
