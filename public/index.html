@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="用自己的想法和模板，快速生成或优化 PowerPoint 演示文稿。">
+    <title>页序 · PowerPoint 智能编辑器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="页序首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>页序<span class="brand-en">SLIDEFLOW</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span> 文件由后端临时处理</span>
+          <span class="api-status" id="apiStatus"><span class="status-dot"></span><span id="apiStatusText">正在检查服务</span></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> PRESENTATION, MADE SIMPLE</div>
+            <h1>好想法，值得一份<br><span class="gradient-text">更好的演示。</span></h1>
+            <p class="hero-desc">从一句灵感开始，或带上已有初稿。把繁琐的排版和整理，交给页序。</p>
+            <div class="hero-points">
+              <span><b>01</b> 描述想法</span><span class="point-divider"></span>
+              <span><b>02</b> 选择模板</span><span class="point-divider"></span>
+              <span><b>03</b> 下载 PPTX</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="art-card art-back"><span></span><span></span><span></span><div class="art-sun"></div></div>
+            <div class="art-card art-front">
+              <div class="art-label">YOUR NEXT BIG IDEA</div>
+              <div class="art-title">让想法<br>被看见。</div>
+              <div class="art-rule"></div>
+              <div class="art-foot"><span>一份演示 · 一个开始</span><b>01</b></div>
+            </div>
+            <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="演示文稿工作区">
+          <div class="section-heading">
+            <div><span class="section-kicker">工作台 / WORKSPACE</span><h2>从这里开始</h2></div>
+            <span class="step-badge"><span class="step-number">1</span> 选择一种方式</span>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="选择工作模式">
+            <button class="mode-tab is-active" id="createTab" role="tab" aria-selected="true" aria-controls="createPanel">
+              <span class="tab-icon icon-create" aria-hidden="true">✳</span>
+              <span class="tab-copy"><b>从想法开始</b><small>输入内容，生成全新演示</small></span><span class="tab-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="mode-tab" id="reviseTab" role="tab" aria-selected="false" aria-controls="revisePanel">
+              <span class="tab-icon icon-revise" aria-hidden="true">↗</span>
+              <span class="tab-copy"><b>优化已有初稿</b><small>上传 PPT，让它更清晰有力</small></span><span class="tab-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="work-card">
+            <section id="createPanel" class="form-panel" role="tabpanel" aria-labelledby="createTab">
+              <div class="panel-intro">
+                <div><span class="panel-step">01 / NEW PRESENTATION</span><h3>把你的想法说出来</h3></div>
+                <span class="required-note"><i>*</i> 为必填项</span>
+              </div>
+              <form id="createForm">
+                <div class="field-grid">
+                  <label class="field">
+                    <span class="field-label">演示标题 <i>*</i></span>
+                    <input type="text" name="title" maxlength="120" placeholder="例如：让城市呼吸——绿色交通提案" required>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">副标题 <span class="optional">选填</span></span>
+                    <input type="text" name="subtitle" maxlength="180" placeholder="补充说明、汇报人或日期">
+                  </label>
+                </div>
+                <label class="field">
+                  <span class="field-label">内容与想法 <i>*</i><span class="field-hint">可以是提纲、段落，或你希望讲清楚的重点</span></span>
+                  <textarea name="content" rows="6" maxlength="12000" placeholder="告诉我们这份演示要讲什么。&#10;&#10;例如：&#10;• 介绍当前城市通勤的主要问题&#10;• 对比步行、自行车和公共交通的优势&#10;• 提出分阶段的绿色交通实施计划&#10;• 面向市政决策者，语气专业、有说服力" required></textarea>
+                  <span class="textarea-footer"><span>内容越具体，生成结果越贴近你的想法</span><span id="contentCount">0 / 12000</span></span>
+                </label>
+
+                <div class="field-grid upload-grid">
+                  <div class="field">
+                    <span class="field-label">PowerPoint 模板 <span class="optional">选填</span></span>
+                    <label class="file-drop" for="templateFile">
+                      <span class="upload-icon" aria-hidden="true">↑</span><span class="file-copy"><b id="templateName">上传 .pptx 模板</b><small>沿用你的主题与母版 · 最大 30 MB</small></span><span class="browse-link">浏览文件</span>
+                    </label>
+                    <input class="visually-hidden" type="file" id="templateFile" name="template" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+                  <div class="gh-template">
+                    <button type="button" class="gh-toggle" id="ghToggle" aria-expanded="false" aria-controls="ghPanel"><span aria-hidden="true">⌕</span> 或从 GitHub 搜索模板</button>
+                    <div class="gh-panel" id="ghPanel" hidden>
+                      <div class="gh-search-row">
+                        <input type="text" id="ghQuery" placeholder="例如：powerpoint template、business deck" maxlength="120">
+                        <button type="button" class="gh-search-btn" id="ghSearchBtn">搜索</button>
+                      </div>
+                      <div class="gh-status" id="ghStatus" role="status" hidden></div>
+                      <ul class="gh-results" id="ghResults"></ul>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="field">
+                    <span class="field-label">配图素材 <span class="optional">选填 · 最多 10 张</span></span>
+                    <label class="file-drop" for="imageFiles">
+                      <span class="upload-icon image-icon" aria-hidden="true">▧</span><span class="file-copy"><b id="imageNames">添加图片素材</b><small>JPG、PNG · 单张最大 10 MB</small></span><span class="browse-link">浏览文件</span>
+                    </label>
+                    <input class="visually-hidden" type="file" id="imageFiles" name="images" accept="image/png,image/jpeg" multiple>
+                  </div>
+                </div>
+                <div class="form-bottom">
+                  <p class="form-footnote"><span aria-hidden="true">✦</span> 上传素材将按顺序添加为独立配图页。</p>
+                  <button class="primary-button" type="submit"><span>生成演示文稿</span><span aria-hidden="true">↗</span></button>
+                </div>
+              </form>
+            </section>
+
+            <section id="revisePanel" class="form-panel" role="tabpanel" aria-labelledby="reviseTab" hidden>
+              <div class="panel-intro">
+                <div><span class="panel-step">02 / REFINE A DRAFT</span><h3>让初稿更进一步</h3></div>
+                <span class="required-note"><i>*</i> 为必填项</span>
+              </div>
+              <form id="reviseForm">
+                <label class="field">
+                  <span class="field-label">上传 PowerPoint 初稿 <i>*</i></span>
+                  <label class="file-drop draft-drop" for="draftFile">
+                    <span class="upload-icon" aria-hidden="true">↑</span><span class="file-copy"><b id="draftName">选择要优化的 .pptx 文件</b><small>保留原有版式，优化每页标题与文字 · 最大 30 MB</small></span><span class="browse-link">浏览文件</span>
+                  </label>
+                  <input class="visually-hidden" type="file" id="draftFile" name="draft" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" required>
+                </label>
+                <label class="field revise-instructions">
+                  <span class="field-label">你希望如何优化？ <i>*</i></span>
+                  <textarea name="instructions" rows="5" maxlength="4000" placeholder="例如：精简每页文字，让表达更有说服力；面向投资人调整语气；保留所有数据和事实，重点突出结论。" required></textarea>
+                </label>
+                <div class="form-bottom">
+                  <p class="form-footnote"><span aria-hidden="true">⌑</span> 初稿只会在本次请求中处理，不会公开或保存。</p>
+                  <button class="primary-button" type="submit"><span>优化这份初稿</span><span aria-hidden="true">↗</span></button>
+                </div>
+              </form>
+            </section>
+          </div>
+          <div class="result-message" id="resultMessage" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="bottom-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <div><b>你的内容，你做主。</b><span>生成的内容可在 PowerPoint 中继续编辑。输出前请自行核对事实与数据。</span></div>
+          <span class="note-decoration" aria-hidden="true">S / F</span>
+        </section>
+      </main>
+      <footer><span>© 2026 页序 SLIDEFLOW</span><span>让每个好想法，都有清晰的表达。</span></footer>
+    </div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
